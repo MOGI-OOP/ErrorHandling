@@ -123,12 +123,14 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
-    <ClCompile Include="..\..\MenuTest\MenuTest\ProgramMenu.cpp" />
+    <ClCompile Include="..\..\MenuTest\MenuTest\_InputUtils.cpp" />
+    <ClCompile Include="..\..\MenuTest\MenuTest\_ProgramMenu.cpp" />
     <ClCompile Include="CBasicStats.cpp" />
     <ClCompile Include="ErrorHandling.cpp" />
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="..\..\MenuTest\MenuTest\ProgramMenu.h" />
+    <ClInclude Include="..\..\MenuTest\MenuTest\_InputUtils.h" />
+    <ClInclude Include="..\..\MenuTest\MenuTest\_ProgramMenu.h" />
     <ClInclude Include="CBasicStats.h" />
     <ClInclude Include="ErrorHandling.h" />
   </ItemGroup>
