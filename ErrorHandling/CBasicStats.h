@@ -50,6 +50,6 @@ public:
     int ReadDataFile(char *pFn);
 
 	int GetStats();
-
+	int Rendez();
 };
 
