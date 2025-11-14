@@ -3,7 +3,7 @@
 
 #include "..\..\MenuTest\\MenuTest\_ProgramMenu.h"
 #include "..\..\MenuTest\\MenuTest\_InputUtils.h"
-#include "CBasicStats.h"
+#include "extStats.h"
 #include <windows.h>
 #include <conio.h>
 #include <stdio.h>
@@ -12,7 +12,7 @@
 using namespace std;
 
 CProgramMenu mainMenu;
-CBasicStats	stats;
+CExtStats	stats;
 
 int DataInput()
 {
@@ -31,6 +31,29 @@ int DataInput()
 		result = InputDouble(&adat, 1);
 		if (result > 0) stats.AddData(adat);
 	} while (result > 0);
+
+	return 0;
+}
+
+
+int Listaz()
+{
+	double adat;
+	int i, chw, vege = 0, rows=0;
+
+	system("cls");
+	SetColor(1, 14);
+	for (i = 0; i < stats.m_nData; i++) {
+		if (i % 12 == 0) {
+			if (i>0) chw = _getch();
+			system("cls");
+			SetColor(1, 14);
+			printf("\n\nAdat lista\n\n");
+			printf_s("No:%d\t\tAdst:%.4lf\n", i, stats.m_pDataArray[i].data);
+		}
+		else printf_s("No:%d\t\tAdst:%.4lf\n", i, stats.m_pDataArray[i].data);
+	}
+	chw = _getch();
 
 	return 0;
 }
@@ -88,8 +111,9 @@ int main()
 	mainMenu.AddMenuItem("Adat törlés");
 	mainMenu.AddMenuItem("Adatbevitel");
 	mainMenu.AddMenuItem("Olvasás fájlból");
+	mainMenu.AddMenuItem("Lista");
+	mainMenu.AddMenuItem("Rendez");
 	mainMenu.AddMenuItem("Statisztika");
-	mainMenu.AddMenuItem("Óra teszt");
 	mainMenu.AddMenuItem("Kilépés", 0);
 
 	do {
@@ -102,11 +126,14 @@ int main()
 			break;
 		case 3: DataRead();
 			break;
-		case 4: Statistics();
+		case 4: Listaz();
 			break;
-		case 5: 
-		
+		case 5: stats.Rendez();
+			Listaz();
 			break;
+		case 6: Statistics();
+			break;
+
 
 		//case 5: system("cls");
 		//	printf("\n\nString bevitel\n\n");

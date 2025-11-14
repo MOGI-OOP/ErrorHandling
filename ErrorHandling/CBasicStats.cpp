@@ -5,6 +5,17 @@
 #include <stdio.h>
 
 
+int CompareData(const void* pRec1, const void* pRec2)
+{
+	
+	STATADAT_TYPE* pTco1 = (STATADAT_TYPE*)pRec1, * pTco2 = (STATADAT_TYPE*)pRec2;
+	
+	if (pTco1->data < pTco2->data) return -1;
+	if (pTco1->data > pTco2->data) return 1;
+	return 0;
+}
+
+
 CBasicStats::CBasicStats()
 {
 	m_pDataArray = nullptr;
@@ -38,7 +49,7 @@ void CBasicStats::ResetStats()
 	m_statOk = 0;
 
 	m_average = 0.0;
-
+	m_stdDev = 0.0;
 }
 
 int CBasicStats::AddData(double adat, long long time /*= 0*/)
@@ -130,6 +141,16 @@ int CBasicStats::GetStats()
 	printf("Átlag: %.3f\n", m_average);
 	printf("Szórás: %.3f\n", m_stdDev);
 	int ch=_getch();
+	return 0;
+}
+
+
+int CBasicStats::Rendez()
+{
+
+	// sort known packets
+	if (m_nData < 2) return -1;
+	qsort(m_pDataArray, m_nData, sizeof(STATADAT_TYPE), CompareData);
 	return 0;
 }
 
