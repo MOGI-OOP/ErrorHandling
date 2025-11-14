@@ -18,21 +18,27 @@
     <ClCompile Include="ErrorHandling.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="..\..\MenuTest\MenuTest\ProgramMenu.cpp">
+    <ClCompile Include="CBasicStats.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="CBasicStats.cpp">
+    <ClCompile Include="..\..\MenuTest\MenuTest\_ProgramMenu.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\MenuTest\MenuTest\_InputUtils.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="..\..\MenuTest\MenuTest\ProgramMenu.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
     <ClInclude Include="CBasicStats.h">
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="ErrorHandling.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\MenuTest\MenuTest\_ProgramMenu.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\MenuTest\MenuTest\_InputUtils.h">
       <Filter>Header Files</Filter>
     </ClInclude>
   </ItemGroup>

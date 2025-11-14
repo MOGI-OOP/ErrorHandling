@@ -40,6 +40,7 @@ public:
 	STATADAT_TYPE *m_pDataArray;
 	int		m_nData;
 	double	m_average;
+	double	m_stdDev;
 
 	int m_statOk;
 

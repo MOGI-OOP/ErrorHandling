@@ -1,5 +1,6 @@
 #include "CBasicStats.h"
-#include "..\..\MenuTest\\MenuTest\ProgramMenu.h"
+#include "..\..\MenuTest\MenuTest\_ProgramMenu.h"
+#include "..\..\MenuTest\MenuTest\_InputUtils.h"
 #include <conio.h>
 #include <stdio.h>
 
@@ -26,7 +27,9 @@ void CBasicStats::Init()
 		m_pDataArray = nullptr;
 	}
 	m_nData = 0;
-	m_average = 0;
+	m_average = 0.0;
+	m_stdDev = 0.0;
+
 	ResetStats();
 }
 
@@ -102,9 +105,12 @@ int CBasicStats::ReadDataFile(char* pFn)
 
 int CBasicStats::GetStats()
 {
-	m_average = 0;
+	double diff;
 
-	if (m_nData<1 )
+	m_average = 0.0;
+	m_stdDev = 0.0;
+
+	if (m_nData<3 )
 	{
 //		throw invalid_argument("Nincs adat!.");
 		throw CBasicStatException(m_nData);
@@ -114,11 +120,16 @@ int CBasicStats::GetStats()
 	for (int i = 0; i < m_nData; i++) m_average += m_pDataArray[i].data;
 	m_average /= m_nData;
 	// szórás, minimum, maximum
-
+	for (int i = 0; i < m_nData; i++) {
+		diff = m_pDataArray[i].data-m_average;
+		m_stdDev += diff*diff;
+	}
+	m_stdDev = sqrt(m_stdDev)/ (m_nData-1);
 
 	printf("Adatok száma: %d\n", m_nData);
 	printf("Átlag: %.3f\n", m_average);
-	_getch();
+	printf("Szórás: %.3f\n", m_stdDev);
+	int ch=_getch();
 	return 0;
 }
 

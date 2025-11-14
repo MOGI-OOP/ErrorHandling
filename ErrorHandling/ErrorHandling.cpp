@@ -1,7 +1,8 @@
 // ErrorHandling.cpp
 //
 
-#include "..\..\MenuTest\\MenuTest\ProgramMenu.h"
+#include "..\..\MenuTest\\MenuTest\_ProgramMenu.h"
+#include "..\..\MenuTest\\MenuTest\_InputUtils.h"
 #include "CBasicStats.h"
 #include <windows.h>
 #include <conio.h>
@@ -80,6 +81,7 @@ int main()
 	int result, menuSelected = -1;
 	SetColor(14, 1);
 	system("cls");
+	char timestr[32];
 
 	mainMenu.AddTitle("Program menü");
 
@@ -87,6 +89,7 @@ int main()
 	mainMenu.AddMenuItem("Adatbevitel");
 	mainMenu.AddMenuItem("Olvasás fájlból");
 	mainMenu.AddMenuItem("Statisztika");
+	mainMenu.AddMenuItem("Óra teszt");
 	mainMenu.AddMenuItem("Kilépés", 0);
 
 	do {
@@ -101,15 +104,18 @@ int main()
 			break;
 		case 4: Statistics();
 			break;
-
-		case 5: system("cls");
-			printf("\n\nString bevitel\n\n");
-			printf("Írjon be egy stringet: ");
-			result = InputStr(str, 32);
-			if (result > 0) printf("\nA beírt string: %s\n", str);
-			else printf("\nNem sikerült a beolvasás!\n");
-			ch = _getch();
+		case 5: 
+		
 			break;
+
+		//case 5: system("cls");
+		//	printf("\n\nString bevitel\n\n");
+		//	printf("Írjon be egy stringet: ");
+		//	result = InputStr(str, 32);
+		//	if (result > 0) printf("\nA beírt string: %s\n", str);
+		//	else printf("\nNem sikerült a beolvasás!\n");
+		//	ch = _getch();
+		//	break;
 		}
 
 	} while (menuSelected != 0);
